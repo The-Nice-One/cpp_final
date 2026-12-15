@@ -1,0 +1,97 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Blueprint/UserWidget.h"
+#include "Framework/Application/IInputProcessor.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Misc/Char.h"
+#include "Components/RichTextBlock.h"
+#include <vector>
+#include <iostream>
+#include "ChatBox.generated.h"
+
+using namespace std;
+/**
+ * 
+ */
+UCLASS()
+class MYPROJECT_API UChatBox : public UUserWidget
+{
+	GENERATED_BODY()
+	
+    public:
+	    //UFUNCTION(BlueprintCallable, Category = "UI")
+	    void UpdateRichText(const FText& NewText);
+
+	   void AppendCharacter(TCHAR InChar);
+	    void HandleBackspace();
+
+    protected:
+	    virtual void NativeConstruct() override;
+	    virtual void NativeDestruct() override;
+
+	    UPROPERTY(meta = (BindWidget))
+	    URichTextBlock* RichTextBlockWidget;
+
+    private:
+	    // Forward-declared here, defined right below
+	    TSharedPtr<class CharInputProcessorHelper> InputProcessor;
+	    FString CurrentRawText;
+};
+
+
+class CharInputProcessorHelper : public IInputProcessor
+{
+public:
+	CharInputProcessorHelper(UChatBox* InOwnerWidget)
+		: OwnerWidget(InOwnerWidget)
+	{
+	}
+
+	virtual void Tick(const float DeltaTime, FSlateApplication& SlateApp, TSharedRef<ICursor> Cursor) override {}
+
+    virtual bool HandleKeyDownEvent(FSlateApplication& SlateApp, const FKeyEvent& InKeyEvent) override
+    {
+        if (!OwnerWidget.IsValid())
+        {
+            return false;
+        }
+
+        const FKey Key = InKeyEvent.GetKey();
+
+        if (Key == EKeys::BackSpace)
+        {
+            OwnerWidget->HandleBackspace();
+            return true;
+        }
+
+        // Ignore shortcuts like Ctrl+C or Alt+Tab
+        if (InKeyEvent.IsControlDown() || InKeyEvent.IsAltDown() || InKeyEvent.IsCommandDown())
+        {
+            return false;
+        }
+
+        TCHAR TypedChar = InKeyEvent.GetCharacter();
+
+        // Check ASCII printable range (replaces IsControl)
+        if (TypedChar >= 32 && TypedChar != 127 && FChar::IsPrint(TypedChar))
+        {
+            // Convert uppercase letters to lowercase if neither Shift nor CapsLock is active
+            const bool bIsUppercase = InKeyEvent.IsShiftDown() ^ InKeyEvent.AreCapsLocked();
+            if (FChar::IsAlpha(TypedChar) && !bIsUppercase)
+            {
+                TypedChar = FChar::ToLower(TypedChar);
+            }
+
+            OwnerWidget->AppendCharacter(TypedChar);
+            return true;
+        }
+
+        return false;
+    }
+
+private:
+	TWeakObjectPtr<UChatBox> OwnerWidget;
+};
