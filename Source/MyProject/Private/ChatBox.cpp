@@ -38,7 +38,8 @@ Highlights validate(const FString current, const FString correct) {
     // find the color of the first tag
     FColor color = validate(current[0], correct[0]);
     // loop through each letter, creating new tags when the color changes.
-    for (int i = 1; i < current.Len(); i++) {
+    int minLength = min(current.Len(), correct.Len());
+    for (int i = 1; i < minLength; i++) {
         FColor newColor = validate(current[i], correct[i]);
         if (color != newColor) {
             highlights.tags.push_back(HighlightTag(
@@ -49,7 +50,11 @@ Highlights validate(const FString current, const FString correct) {
         }
     }
     // Add the last tag which was not closed
-    highlights.tags.push_back(HighlightTag(start, current.Len() - 1, color));
+    highlights.tags.push_back(HighlightTag(start, minLength - 1, color));
+
+    if (current.Len() < correct.Len()) {
+        highlights.tags.push_back(HighlightTag(minLength, current.Len() - 1, HIGHLIGHT_RED));
+    }
     return highlights;
 }
 
