@@ -22,7 +22,7 @@ class MYPROJECT_API UChatBox : public UUserWidget
 	GENERATED_BODY()
 	
     public:
-	    //UFUNCTION(BlueprintCallable, Category = "UI")
+        bool isEditable = false;
 	    void UpdateRichText(const FText& NewText);
 
 	   void AppendCharacter(TCHAR InChar);
@@ -36,12 +36,12 @@ class MYPROJECT_API UChatBox : public UUserWidget
 	    URichTextBlock* RichTextBlockWidget;
 
     private:
-	    // Forward-declared here, defined right below
+        // Input Processor is used by the RichTextWidget to make the widget into a textbox
 	    TSharedPtr<class CharInputProcessorHelper> InputProcessor;
 	    FString CurrentRawText;
 };
 
-
+// Reference Used: https://dev.epicgames.com/community/learning/tutorials/KPr1/handling-input-in-ui-only-mode-a-comprehensive-guide-for-unreal-engine-developers?locale=ja-jp
 class CharInputProcessorHelper : public IInputProcessor
 {
 public:
@@ -58,8 +58,17 @@ public:
         {
             return false;
         }
+        
 
         const FKey Key = InKeyEvent.GetKey();
+
+        if (Key == EKeys::Tab) {
+            OwnerWidget->isEditable = !OwnerWidget->isEditable;
+        }
+
+        if (!OwnerWidget->isEditable) {
+            return false;
+        }
 
         if (Key == EKeys::BackSpace)
         {
