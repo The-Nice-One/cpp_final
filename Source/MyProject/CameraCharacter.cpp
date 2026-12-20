@@ -35,11 +35,32 @@ ACameraCharacter::ACameraCharacter()
 void ACameraCharacter::BeginPlay()
 {
 	Super::BeginPlay();	
-     studentcurious1 = 30+rand()%50;
-     studentcurious2 = 30 + rand() % 50;
-     teachercurious = 30 + rand() % 50;
+
+
+
+
+
+    /*
+    UMeshComponent* lol = student1->FindComponentByClass<UMeshComponent>();
+    FRotator j = lol->GetRelativeRotation();
+    j.Yaw = -90;
+    lol->SetRelativeRotation(j);
+    */
+
+
+
+
+
+    // set random values
+     studentcurious1 = 1+rand()%20;
+     studentcurious2 = 1 + rand() % 20;
+     teachercurious = 1 + rand() % 20;
      dend = 1000 + rand() % 900;
      dend1 = 1000 + rand() % 900;
+
+     //get starting rotations/ teacher positionn
+     originstudent1 = student1->GetActorRotation();
+     originstudent2 = student2->GetActorRotation();
 
      origin = teacher->GetActorLocation();
 }
@@ -53,6 +74,7 @@ void ACameraCharacter::Restart() {
     }
 }
 
+
 // Called every frame
 void ACameraCharacter::Tick(float DeltaTime)
 {
@@ -60,110 +82,185 @@ void ACameraCharacter::Tick(float DeltaTime)
     //dev.epicgames.com/documentation/unreal-engine/programming-quick-start?application_version=4.27 shout out to deltatime! its the most  useful thing you could ever use in any program
     if (losers1) {
         loserstep += DeltaTime;
-
+        if (loserstep >= 2) {
+            Restart();
+        }          
 
     }
     else if (losers2) {
         loserstep += DeltaTime;
-
+        if (loserstep >= 2) {
+            Restart();
+        }
 
 
     }
     else if (loserteacher) {
         loserstep += DeltaTime;
-
+        if (loserstep >= 2) {
+            Restart();
+        }
 
 
     }
     else {
-
-
+        UE_LOG(LogTemp, Warning, TEXT("The float4 value is: %f"), step4);
+        UE_LOG(LogTemp, Warning, TEXT("The float2 value is: %f"), step2);
         step1 += DeltaTime;
         step2 += DeltaTime;
-        step3 += DeltaTime;
-        step4 += DeltaTime;
-        step5 += DeltaTime;
-
-        // used blueprinttocpp.com/node/aactor/set-actor-location/
+        step3 += DeltaTime;  
+        
 
 
+
+        // the logic for teacher sneaking towards you   
         if (step1 >= teachercurious) {
+
             inchup++;
-            if (inchup == 0) {
-                step1 = 0;
-                teachercurious = 30 + rand() % 50;
-
-                teacher->SetActorLocation(origin);
-
+            if (inchup <= 0) {
+                if (opened == true) {
+                    step1 = 0;
+                    teachercurious = 1 + rand() % 20;
+                    teacher->SetActorLocation(origin);
+                }
             }
             else if (inchup == 1) {
-                FVector NewLocation;
-                teachercurious = 30 + rand() % 50;
-
+                // used blueprinttocpp.com/node/aactor/set-actor-location/
+                if (opened == true) {
+                    FVector NewLocation = FVector(360.000000, -320.000000, 0.000000);
+                    teachercurious = 1 + rand() % 20;
+                    step1 = 0;
+                    teacher->SetActorLocation(NewLocation);
+                }
+            }
+            else if (inchup == 2) {
+                if (opened == true) {
+                FVector NewLocation = FVector(440.000000, 210.000000, -80.000000);
                 step1 = 0;
-
+                teacher->SetActorLocation(NewLocation);
+                }
+                // what the heck is that on your laptop !?
+                if (usingai) {
+                    lost = true;
+                    loserteacher = true;
+                    UCloseLaptop* lol = hi->FindComponentByClass<UCloseLaptop>();
+                    lol->close();
+                }
             }
             else {
-                FVector NewLocation;
-                step1 = 0;
-
-                teachercurious = 30 + rand() % 50;
-
-
+                inchup -= 3;
             }
         }
+        // really? right in front of the teacher
+        if (inchup >= 2 && usingai) {
+            lost = true;
+            loserteacher = true;
+            UCloseLaptop* lol = hi->FindComponentByClass<UCloseLaptop>();
+            lol->close();
+        }
+
+
+
+        // studdent on the other sidee same thing
+        if ((step2 >= studentcurious1) && s1) {
+            FRotator j = student1->GetActorRotation();
+            j.Yaw = -90;
+            student1->SetActorRelativeRotation(j);
+            s1 = false;
+            step4 = 0;
+        }
+        if (s1 == false) {
+            if (usingai) {
+                SetCameraShoulderLocation();
+                lost = true;
+                losers1 = true;
+            }
+        }
+        if ((back1 == true) && s1 == false) {
+            step4 += DeltaTime;                
+            step2 = 0;
+            if (step4 >= 1) {
+                studentcurious1 = 1 + rand() % 20;
+                student1->SetActorRelativeRotation(originstudent1);
+                s1 = true;
+                back1 = false;
+            }
+        }
+      
+
+
+        // student is curious what are you looking at?
+        if (step3 >= studentcurious2) {
+            FRotator j = student2->GetActorRotation();
+            j.Yaw = 90;
+            student2->SetActorRelativeRotation(j);
+            s2 = false;
+            step5 = 0;
+        }
+        if (s2 == false) {
+            if (usingai) {
+                //look at the person who caught you
+                left();
+                lost = true;
+                losers2 = true;
+            }
+        }
+        // scare off the student into mindng there own busines
+        if ((back2 == true) && s2 == false) {
+            step5 += DeltaTime;                
+            step3 = 0;
+            if (step5 >= 1) {
+                studentcurious2 = 1 + rand() % 20;
+                student2->SetActorRelativeRotation(originstudent2);
+                s2 = true;
+                back2 = false;
+            }
+        }
+  
 
     }
-
-
-
 }
+
+
 
 // Called to bind functionality to input
 void ACameraCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent); 
-    // look to the right
-   // PlayerInputComponent->BindAction("SwitchCamera", IE_Pressed, this, &ACameraCharacter::SetCameraShoulderLocation);
-   // PlayerInputComponent->BindAction("SwitchCamera", IE_Released, this, &ACameraCharacter::SetCameraOriginLocation);
-    // look to the left
-   // PlayerInputComponent->BindAction("LeftCamera", IE_Pressed, this, &ACameraCharacter::left);
-   // PlayerInputComponent->BindAction("LeftCamera", IE_Released, this, &ACameraCharacter::SetCameraOriginLocation);
-
-
- 
    // used this dev.epicgames.com/documentation/unreal-engine/input?application_version=4.27
     check(PlayerInputComponent);
     PlayerInputComponent->BindAxis("Direction", this, &ACameraCharacter::MoveForward);
-
-
-
-
     PlayerInputComponent->BindAction("CloseLaptop", IE_Pressed, this, &ACameraCharacter::cloose);
    // PlayerInputComponent->BindAction("CloseLaptop", IE_Released, this, &ACameraCharacter::opeen);
 }
 
-// hold down to look
+// hold down left and right to look a other student
 void ACameraCharacter::MoveForward(float Value)
 {
+    if(lost==false){
     if (Value > 0) {
+        back2 = true;
+        back1 = false;
         SetCameraShoulderLocation();
     }
     else if (Value < 0) {
+        back1 = true;
+        back2 = false;
         left();
     }
     else {
+        // not looking at anyone
+        back1 = false;
+        back2 = false;
         SetCameraOriginLocation();
     }
-    UE_LOG(LogTemp, Warning, TEXT("The float value is: %f"), Value);
+    }
 
 }
 void ACameraCharacter::SetCameraShoulderLocation()
 {
-   // CameraComp->SetRelativeLocation(CameraRShoulderLocation->GetRelativeLocation());
     CameraComp->SetRelativeLocation(CameraRShoulderLocation->GetRelativeLocation());
     CameraComp->SetRelativeRotation(CameraRShoulderLocation->GetRelativeRotation());
-
 }
 
 void ACameraCharacter::left()
@@ -173,25 +270,30 @@ void ACameraCharacter::left()
    //CameraComp->SetRelativeLocation(FVector(hi, CameraRShoulderLocation->GetRelativeLocation().Y, CameraRShoulderLocation->GetRelativeLocation().Z));
     CameraComp->SetRelativeLocation(cameraleft->GetRelativeLocation());
     CameraComp->SetRelativeRotation(cameraleft->GetRelativeRotation());
-
 }
 
+// reset camera rotation and location
 void ACameraCharacter::SetCameraOriginLocation()
 {
     CameraComp->SetRelativeLocation(CameraOriginLocation->GetRelativeLocation());
     CameraComp->SetRelativeRotation(CameraOriginLocation->GetRelativeRotation());
-
 }
 
 
 
 //toggle laptop open and closed
 void ACameraCharacter::cloose() {
-    UCloseLaptop* lol = hi->FindComponentByClass<UCloseLaptop>();
-    opened = !opened;
-    if(opened)
-    lol->close();
-    else
-    lol->open();
+    if (lost == false) {
+        UCloseLaptop* lol = hi->FindComponentByClass<UCloseLaptop>();
+        opened = !opened;
+        if (opened) {
+            // reset the teachers curiosity towards what you got going on on that laptop of yours
+            lol->close();
+            inchup = -1;
+        }
+        else {
+            lol->open();
+        }
+    }
 }
 

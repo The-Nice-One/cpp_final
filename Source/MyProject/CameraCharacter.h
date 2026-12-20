@@ -71,7 +71,6 @@ protected:
 protected:
 	void SetCameraShoulderLocation();
 	void left();
-	void opeen();
 	void cloose();
 	void MoveForward(float Value);
 	bool opened = true;
@@ -80,9 +79,9 @@ protected:
 	bool losers1 = false;
 	bool losers2 = false;
 	bool loserteacher = false;
+	bool lost = false;
 
-	FVector origin;
-	int inchup = 0;
+	
 
 	// lerp values for the movement like 'foxy' from five nights at freddies 1 and for teleporting the teacher
 	float step1 = 0;
@@ -90,13 +89,23 @@ protected:
 	float step3 = 0;
 	float step4 = 0;
 	float step5 = 0;
+	float step7 = 0;
+	float step8 = 0;
 	float loserstep = 0;
 
 
 	// the times they start wondering what the heck you are looking at on your laptop
 	int studentcurious1;
+	FRotator originstudent1;
+	bool s1 = false;
+	bool back1 = false;
 	int studentcurious2;
+	FRotator originstudent2;
+	bool back2 = false;
+	bool s2 = false;
 	int teachercurious;
+	FVector origin;
+	int inchup = 0;
 
 	//set distraction distance
 	int dend;
