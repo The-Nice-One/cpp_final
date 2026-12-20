@@ -53,8 +53,8 @@ void ACameraCharacter::BeginPlay()
 
 
     // set random values
-     studentcurious1 = 1+rand()%20;
-     studentcurious2 = 1 + rand() % 20;
+     studentcurious1 = 8 + rand()  % 27;
+     studentcurious2 = 8 + rand() % 27;
      teachercurious = 1 + rand() % 20;
      dend = 6 + rand() % 2;
      dend1 = 7 + rand() % 1;
@@ -148,7 +148,7 @@ void ACameraCharacter::Tick(float DeltaTime)
             }
             if (inchup <= 0) {
                 if (opened == true || back1 || back2) {
-                    teachercurious = 1 + rand() % 20;
+                    teachercurious = 1 + rand() % 27;
                     teacher->SetActorLocation(origin);
                 }
             }
@@ -156,7 +156,7 @@ void ACameraCharacter::Tick(float DeltaTime)
                 // used blueprinttocpp.com/node/aactor/set-actor-location/
                 if (opened == true || back1 || back2) {
                     FVector NewLocation = FVector(360.000000, -320.000000, 0.000000);
-                    teachercurious = 1 + rand() % 20;
+                    teachercurious = 1 + rand() % 10;
                     teacher->SetActorLocation(NewLocation);
                 }
             }
@@ -206,7 +206,7 @@ void ACameraCharacter::Tick(float DeltaTime)
             step4 += DeltaTime;                
             step2 = 0;
             if (step4 >= 1) {
-                studentcurious1 = 1 + rand() % 20;
+                studentcurious1 = 8 + rand() % 27;
                 student1->SetActorRelativeRotation(originstudent1);
                 s1 = true;
                 back1 = false;
@@ -236,7 +236,7 @@ void ACameraCharacter::Tick(float DeltaTime)
             step5 += DeltaTime;                
             step3 = 0;
             if (step5 >= 1) {
-                studentcurious2 = 1 + rand() % 20;
+                studentcurious2 = 8 + rand() % 27;
                 student2->SetActorRelativeRotation(originstudent2);
                 s2 = true;
                 back2 = false;
