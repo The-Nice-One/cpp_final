@@ -6,6 +6,7 @@
 #include "Components/ArrowComponent.h"
 #include "CloseLaptop.h"
 #include <cstdlib>
+#include <ctime>
 #include "Kismet/GameplayStatics.h"
 
 
@@ -35,7 +36,7 @@ ACameraCharacter::ACameraCharacter()
 void ACameraCharacter::BeginPlay()
 {
 	Super::BeginPlay();	
-
+    srand(time(0));
 
 
 
@@ -55,8 +56,8 @@ void ACameraCharacter::BeginPlay()
      studentcurious1 = 1+rand()%20;
      studentcurious2 = 1 + rand() % 20;
      teachercurious = 1 + rand() % 20;
-     dend = 1000 + rand() % 900;
-     dend1 = 1000 + rand() % 900;
+     dend = 6 + rand() % 2;
+     dend1 = 7 + rand() % 1;
 
      //get starting rotations/ teacher positionn
      originstudent1 = student1->GetActorRotation();
@@ -104,39 +105,64 @@ void ACameraCharacter::Tick(float DeltaTime)
 
     }
     else {
-        UE_LOG(LogTemp, Warning, TEXT("The float4 value is: %f"), step4);
-        UE_LOG(LogTemp, Warning, TEXT("The float2 value is: %f"), step2);
+       // UE_LOG(LogTemp, Warning, TEXT("The float2 value is: %f"), step2);
         step1 += DeltaTime;
         step2 += DeltaTime;
         step3 += DeltaTime;  
-        
+        step7 += DeltaTime*0.4167;
+        step8 += DeltaTime*0.60;
 
+        // walking out the class
+        if (dstudent1->GetActorLocation().Y<=-1000) {
 
-
+            step7 = 0;
+            FVector walk4 = dstudent1->GetActorLocation();
+            walk4.Y += 1000*dend;
+            dend = 7 + rand() % 3;
+            dstudent1->SetActorRelativeLocation(walk4);
+        }
+        else {
+            FVector walk = dstudent1->GetActorLocation();
+            walk.Y -= step7;
+            dstudent1->SetActorRelativeLocation(walk);
+        }
+        // walking out the class
+     
+        if (dstudent2->GetActorLocation().Y <= -1000) {
+            step8 = 0;
+            FVector walk3 = dstudent2->GetActorLocation();
+            walk3.Y += 1000* dend1;
+            dend1 = 7 + rand() % 4;
+            dstudent2->SetActorRelativeLocation(walk3);
+        }
+        else {
+            FVector walk2 = dstudent2->GetActorLocation();
+            walk2.Y -= step8;
+            dstudent2->SetActorRelativeLocation(walk2);
+        }
         // the logic for teacher sneaking towards you   
         if (step1 >= teachercurious) {
-
+            step1 = 0;
+            if (opened == true || back1 || back2) {
             inchup++;
+            }
             if (inchup <= 0) {
-                if (opened == true) {
-                    step1 = 0;
+                if (opened == true || back1 || back2) {
                     teachercurious = 1 + rand() % 20;
                     teacher->SetActorLocation(origin);
                 }
             }
             else if (inchup == 1) {
                 // used blueprinttocpp.com/node/aactor/set-actor-location/
-                if (opened == true) {
+                if (opened == true || back1 || back2) {
                     FVector NewLocation = FVector(360.000000, -320.000000, 0.000000);
                     teachercurious = 1 + rand() % 20;
-                    step1 = 0;
                     teacher->SetActorLocation(NewLocation);
                 }
             }
             else if (inchup == 2) {
-                if (opened == true) {
+                if (opened == true || back1 || back2) {
                 FVector NewLocation = FVector(440.000000, 210.000000, -80.000000);
-                step1 = 0;
                 teacher->SetActorLocation(NewLocation);
                 }
                 // what the heck is that on your laptop !?
@@ -285,15 +311,15 @@ void ACameraCharacter::SetCameraOriginLocation()
 void ACameraCharacter::cloose() {
     if (lost == false) {
         UCloseLaptop* lol = hi->FindComponentByClass<UCloseLaptop>();
-        opened = !opened;
         if (opened) {
-            // reset the teachers curiosity towards what you got going on on that laptop of yours
             lol->close();
+            // reset the teachers position
             inchup = -1;
         }
         else {
             lol->open();
         }
+        opened = !opened;
     }
 }
 
