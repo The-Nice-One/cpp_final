@@ -24,6 +24,28 @@ public:
 	// aactors are unreals version of gameobject and i used unproperty to make it shown in inspector  dev.epicgames.com/documentation/unreal-engine/properties?application_version=4.27&lang=en-US
 	UPROPERTY(EditAnywhere)
 	class AActor* hi;
+
+	UPROPERTY(EditAnywhere)
+	class AActor* teacher;
+
+	UPROPERTY(EditAnywhere)
+	class AActor* student1;
+
+	UPROPERTY(EditAnywhere)
+	class AActor* student2;
+
+	UPROPERTY(EditAnywhere)
+	class AActor* dstudent1;
+
+	UPROPERTY(EditAnywhere)
+	class AActor* dstudent2;
+
+	UPROPERTY(EditAnywhere)
+	FName LevelToLoad;
+
+
+
+
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
@@ -52,7 +74,33 @@ protected:
 	void opeen();
 	void cloose();
 	void MoveForward(float Value);
+	bool opened = true;
+	bool usingai = false;
+	void Restart();
+	bool losers1 = false;
+	bool losers2 = false;
+	bool loserteacher = false;
 
+	FVector origin;
+	int inchup = 0;
+
+	// lerp values for the movement like 'foxy' from five nights at freddies 1 and for teleporting the teacher
+	float step1 = 0;
+	float step2 = 0;
+	float step3 = 0;
+	float step4 = 0;
+	float step5 = 0;
+	float loserstep = 0;
+
+
+	// the times they start wondering what the heck you are looking at on your laptop
+	int studentcurious1;
+	int studentcurious2;
+	int teachercurious;
+
+	//set distraction distance
+	int dend;
+	int dend1;
 
 	// Sets the CameraComp’s relative location to the CameraOriginLocation arrow component
 	void SetCameraOriginLocation();

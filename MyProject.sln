@@ -7,9 +7,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Engine", "Engine", "{94A6C6
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Games", "Games", "{8E2F6A87-1826-34F4-940C-CC23A48F9FE4}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MyProject", "Intermediate\ProjectFiles\MyProject.vcxproj", "{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MyProject", "Intermediate\ProjectFiles\MyProject.vcxproj", "{C87B671F-C3AF-4D91-B06B-8CD14927DE05}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "UE4", "Intermediate\ProjectFiles\UE4.vcxproj", "{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "UE4", "Intermediate\ProjectFiles\UE4.vcxproj", "{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Visualizers", "Visualizers", "{1CCEC849-CC72-4C59-8C36-2F7C38706D4C}"
 	ProjectSection(SolutionItems) = preProject
@@ -34,40 +34,40 @@ Global
 		ueSolution=true
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.DebugGame Editor|Win32.ActiveCfg = Invalid|Win32
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.DebugGame Editor|Win64.ActiveCfg = DebugGame_Editor|x64
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.DebugGame Editor|Win64.Build.0 = DebugGame_Editor|x64
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.DebugGame|Win32.ActiveCfg = DebugGame|Win32
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.DebugGame|Win32.Build.0 = DebugGame|Win32
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.DebugGame|Win64.ActiveCfg = DebugGame|x64
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.DebugGame|Win64.Build.0 = DebugGame|x64
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.Development Editor|Win32.ActiveCfg = Invalid|Win32
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.Development Editor|Win64.ActiveCfg = Development_Editor|x64
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.Development Editor|Win64.Build.0 = Development_Editor|x64
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.Development|Win32.ActiveCfg = Development|Win32
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.Development|Win32.Build.0 = Development|Win32
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.Development|Win64.ActiveCfg = Development|x64
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.Development|Win64.Build.0 = Development|x64
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.Shipping|Win32.ActiveCfg = Shipping|Win32
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.Shipping|Win32.Build.0 = Shipping|Win32
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.Shipping|Win64.ActiveCfg = Shipping|x64
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7}.Shipping|Win64.Build.0 = Shipping|x64
-		{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10}.DebugGame Editor|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10}.DebugGame Editor|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10}.DebugGame|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10}.DebugGame|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10}.Development Editor|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10}.Development Editor|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10}.Development|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10}.Development|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10}.Shipping|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10}.Shipping|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.DebugGame Editor|Win32.ActiveCfg = Invalid|Win32
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.DebugGame Editor|Win64.ActiveCfg = DebugGame_Editor|x64
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.DebugGame Editor|Win64.Build.0 = DebugGame_Editor|x64
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.DebugGame|Win32.ActiveCfg = DebugGame|Win32
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.DebugGame|Win32.Build.0 = DebugGame|Win32
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.DebugGame|Win64.ActiveCfg = DebugGame|x64
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.DebugGame|Win64.Build.0 = DebugGame|x64
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.Development Editor|Win32.ActiveCfg = Invalid|Win32
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.Development Editor|Win64.ActiveCfg = Development_Editor|x64
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.Development Editor|Win64.Build.0 = Development_Editor|x64
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.Development|Win32.ActiveCfg = Development|Win32
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.Development|Win32.Build.0 = Development|Win32
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.Development|Win64.ActiveCfg = Development|x64
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.Development|Win64.Build.0 = Development|x64
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.Shipping|Win32.ActiveCfg = Shipping|Win32
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.Shipping|Win32.Build.0 = Shipping|Win32
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.Shipping|Win64.ActiveCfg = Shipping|x64
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05}.Shipping|Win64.Build.0 = Shipping|x64
+		{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E}.DebugGame Editor|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E}.DebugGame Editor|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E}.DebugGame|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E}.DebugGame|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E}.Development Editor|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E}.Development Editor|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E}.Development|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E}.Development|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E}.Shipping|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E}.Shipping|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{DFAEC86B-54B9-48D3-9B7D-BD7FB87B2C10} = {94A6C6F3-99B3-346E-9557-ABF9D4064DBD}
-		{5571F810-F055-46FE-A7A9-0E1B6FBE58A7} = {8E2F6A87-1826-34F4-940C-CC23A48F9FE4}
+		{E7AC11D6-5634-4DBF-B3A7-3B46B02A555E} = {94A6C6F3-99B3-346E-9557-ABF9D4064DBD}
+		{C87B671F-C3AF-4D91-B06B-8CD14927DE05} = {8E2F6A87-1826-34F4-940C-CC23A48F9FE4}
 	EndGlobalSection
 EndGlobal
