@@ -23,6 +23,7 @@ protected:
 	FRotator orig = GetRelativeRotation();
 
 	bool isWordEditorActive = false;
+	bool isLaptopLidOpen = true;
 
 	// stored so pointer fetching happens only at begin
 	UMaterialInstanceDynamic* ScreenMID = nullptr;

@@ -90,6 +90,30 @@ void UChatBox::NativeConstruct()
 		InputProcessor = MakeShared<CharInputProcessorHelper>(this);
 		FSlateApplication::Get().RegisterInputPreProcessor(InputProcessor);
 	}
+
+    // add all the symbol keys where we can't use ascii conversions, first tuple item is the base symbol, second is with modifier
+    MAPPINGS.Add(EKeys::One, MakeTuple(TEXT('1'), TEXT('!')));
+    MAPPINGS.Add(EKeys::Two, MakeTuple(TEXT('2'), TEXT('@')));
+    MAPPINGS.Add(EKeys::Three, MakeTuple(TEXT('3'), TEXT('#')));
+    MAPPINGS.Add(EKeys::Four, MakeTuple(TEXT('4'), TEXT('$')));
+    MAPPINGS.Add(EKeys::Five, MakeTuple(TEXT('5'), TEXT('%')));
+    MAPPINGS.Add(EKeys::Six, MakeTuple(TEXT('6'), TEXT('^')));
+    MAPPINGS.Add(EKeys::Seven, MakeTuple(TEXT('7'), TEXT('&')));
+    MAPPINGS.Add(EKeys::Eight, MakeTuple(TEXT('8'), TEXT('*')));
+    MAPPINGS.Add(EKeys::Nine, MakeTuple(TEXT('9'), TEXT('(')));
+    MAPPINGS.Add(EKeys::Zero, MakeTuple(TEXT('0'), TEXT(')')));
+    MAPPINGS.Add(EKeys::Hyphen, MakeTuple(TEXT('-'), TEXT('_')));
+    MAPPINGS.Add(EKeys::Equals, MakeTuple(TEXT('='), TEXT('+')));
+    MAPPINGS.Add(EKeys::LeftBracket, MakeTuple(TEXT('['), TEXT('{')));
+    MAPPINGS.Add(EKeys::RightBracket, MakeTuple(TEXT(']'), TEXT('}')));
+    MAPPINGS.Add(EKeys::Backslash, MakeTuple(TEXT('\\'), TEXT('|')));
+    MAPPINGS.Add(EKeys::Semicolon, MakeTuple(TEXT(';'), TEXT(':')));
+    MAPPINGS.Add(EKeys::Apostrophe, MakeTuple(TEXT('\''), TEXT('"')));
+    MAPPINGS.Add(EKeys::Comma, MakeTuple(TEXT(','), TEXT('<')));
+    MAPPINGS.Add(EKeys::Period, MakeTuple(TEXT('.'), TEXT('>')));
+    MAPPINGS.Add(EKeys::Slash, MakeTuple(TEXT('/'), TEXT('?')));
+    MAPPINGS.Add(EKeys::Tilde, MakeTuple(TEXT('`'), TEXT('~')));
+    MAPPINGS.Add(EKeys::SpaceBar, MakeTuple(TEXT(' '), TEXT(' ')));
 }
 
 void UChatBox::NativeDestruct()
