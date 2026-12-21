@@ -40,8 +40,7 @@ public:
 	UPROPERTY(EditAnywhere)
 	class AActor* dstudent2;
 
-	UPROPERTY(EditAnywhere)
-	FName LevelToLoad;
+
 
 
 

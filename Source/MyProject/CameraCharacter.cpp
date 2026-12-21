@@ -49,7 +49,8 @@ void ACameraCharacter::BeginPlay()
     */
 
 
-
+    UCloseLaptop* lol = hi->FindComponentByClass<UCloseLaptop>();
+    usingai = lol->isAIChatOpen;
 
 
     // set random values
@@ -66,13 +67,9 @@ void ACameraCharacter::BeginPlay()
      origin = teacher->GetActorLocation();
 }
 
-// dev.epicgames.com/documentation/unreal-engine/load-and-unload-levels-with-cplusplus?application_version=4.27&lang=en-US
+// this fixed it unrealidiot.com/how-to-reload-current-level-in-unreal-engine-4/
 void ACameraCharacter::Restart() {
-    if(LevelToLoad != "")
-    {
-    FLatentActionInfo LatentInfo;
-    UGameplayStatics::LoadStreamLevel(this, LevelToLoad, true, true, LatentInfo);
-    }
+
 }
 
 
@@ -85,7 +82,7 @@ void ACameraCharacter::Tick(float DeltaTime)
     if (lost) {
         loserstep += DeltaTime;
         if (loserstep >=3) {
-            Restart();
+            UGameplayStatics::OpenLevel(this, FName(*GetWorld()->GetName()), false);
         }          
 
     }
@@ -314,8 +311,9 @@ void ACameraCharacter::cloose() {
 
 
 void ACameraCharacter::switchTab() {
-    if (lost == false) {
+    if (lost == false && opened) {
         UCloseLaptop* lol = hi->FindComponentByClass<UCloseLaptop>();
         lol->switchTab();
+        usingai = lol->isAIChatOpen;
     }
 }
