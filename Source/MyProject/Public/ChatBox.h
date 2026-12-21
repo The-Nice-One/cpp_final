@@ -62,7 +62,9 @@ public:
 
         const FKey Key = InKeyEvent.GetKey();
 
+        // toggles if the chatbox is editable, also prevents the input processor from eating all input 
         if (Key == EKeys::Tab) {
+            OwnerWidget->Visibility = ESlateVisibility::Hidden;
             OwnerWidget->isEditable = !OwnerWidget->isEditable;
         }
 
@@ -76,7 +78,7 @@ public:
             return true;
         }
 
-        // Ignore shortcuts like Ctrl+C or Alt+Tab
+        // Ignore shortcuts and commands
         if (InKeyEvent.IsControlDown() || InKeyEvent.IsAltDown() || InKeyEvent.IsCommandDown())
         {
             return false;
@@ -84,11 +86,11 @@ public:
 
         TCHAR TypedChar = InKeyEvent.GetCharacter();
 
-        // Check ASCII printable range (replaces IsControl)
+        // Check if char is in ASCII printable range
         if (TypedChar >= 32 && TypedChar != 127 && FChar::IsPrint(TypedChar))
         {
-            // Convert uppercase letters to lowercase if neither Shift nor CapsLock is active
-            const bool bIsUppercase = InKeyEvent.IsShiftDown() ^ InKeyEvent.AreCapsLocked();
+            // Convert uppercase letters to lowercase if Shift or CapsLock is not active
+            const bool bIsUppercase = !(InKeyEvent.IsShiftDown() || InKeyEvent.AreCapsLocked());
             if (FChar::IsAlpha(TypedChar) && !bIsUppercase)
             {
                 TypedChar = FChar::ToLower(TypedChar);

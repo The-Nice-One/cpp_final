@@ -8,6 +8,9 @@
 void UCloseLaptop::open() {
 	//UE_LOG(LogTemp, Warning, TEXT("open"));	
 	SetRelativeRotation(orig);
+	if (!isWordEditorActive) {
+		setChatBoxVisibility(true);
+	}
 }
 void UCloseLaptop::close() {
 	//dev.epicgames.com/documentation/unreal-engine/programming-quick-start?application_version=4.27
@@ -16,10 +19,47 @@ void UCloseLaptop::close() {
 	FRotator NewRotation = GetRelativeRotation();
 	NewRotation.Pitch = 270;
 	SetRelativeRotation(NewRotation);
+	setChatBoxVisibility(false);
 }
 
 void UCloseLaptop::BeginPlay()
 {
 	Super::BeginPlay();
+	SetupTabSystem();
 	//close();
+}
+
+void UCloseLaptop::SetupTabSystem()
+{
+	ScreenSlotIndex = GetMaterialIndex(ScreenMaterialSlotName);
+	UMaterialInterface* CurrentMat = GetMaterial(ScreenSlotIndex);
+
+	// replace the static material index with a dynamic one so we can set a texture
+	ScreenMID = CreateDynamicMaterialInstance(ScreenSlotIndex, CurrentMat);
+}
+
+ 
+void UCloseLaptop::SetScreenTexture(UTexture2D* NewTexture)
+{
+	ScreenMID->SetTextureParameterValue(ScreenTextureParameterName, NewTexture);
+}
+
+void UCloseLaptop::setChatBoxVisibility(bool shown) {
+	ChatBoxActor->SetActorHiddenInGame(!shown);
+	isAIChatOpen = shown;
+}
+
+void UCloseLaptop::switchTab()
+{
+	isWordEditorActive = !isWordEditorActive;
+	UTexture2D* TargetTex;
+	if (isWordEditorActive) {
+		TargetTex = Word_Editor_Texture;
+		setChatBoxVisibility(false);
+	}
+	else {
+		TargetTex = AI_Chat_Texture;
+		setChatBoxVisibility(true);
+	}
+	SetScreenTexture(TargetTex);
 }

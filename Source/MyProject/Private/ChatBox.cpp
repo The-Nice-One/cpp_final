@@ -86,6 +86,7 @@ void UChatBox::NativeConstruct()
 
 	if (FSlateApplication::IsInitialized() && !InputProcessor.IsValid())
 	{
+        // register the input processor so it can intercept all key events for typing
 		InputProcessor = MakeShared<CharInputProcessorHelper>(this);
 		FSlateApplication::Get().RegisterInputPreProcessor(InputProcessor);
 	}
@@ -95,6 +96,7 @@ void UChatBox::NativeDestruct()
 {
 	if (FSlateApplication::IsInitialized() && InputProcessor.IsValid())
 	{
+        // cleanup so the processor doesn't carry over editor runs
 		FSlateApplication::Get().UnregisterInputPreProcessor(InputProcessor);
 		InputProcessor.Reset();
 	}
@@ -102,6 +104,7 @@ void UChatBox::NativeDestruct()
 	Super::NativeDestruct();
 }
 
+// Converts a raw text string into a tagged one with correct and incorrect highlights
 void UChatBox::UpdateRichText(const FText& NewText)
 {
 	if (RichTextBlockWidget)

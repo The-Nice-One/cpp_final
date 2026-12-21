@@ -72,6 +72,7 @@ protected:
 	void SetCameraShoulderLocation();
 	void left();
 	void cloose();
+	void switchTab();
 	void MoveForward(float Value);
 	bool opened = true;
 	bool usingai = false;

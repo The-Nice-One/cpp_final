@@ -245,6 +245,7 @@ void ACameraCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
     check(PlayerInputComponent);
     PlayerInputComponent->BindAxis("Direction", this, &ACameraCharacter::MoveForward);
     PlayerInputComponent->BindAction("CloseLaptop", IE_Pressed, this, &ACameraCharacter::cloose);
+    PlayerInputComponent->BindAction("SwitchTab", IE_Pressed, this, &ACameraCharacter::switchTab);
    // PlayerInputComponent->BindAction("CloseLaptop", IE_Released, this, &ACameraCharacter::opeen);
 }
 
@@ -311,3 +312,10 @@ void ACameraCharacter::cloose() {
     }
 }
 
+
+void ACameraCharacter::switchTab() {
+    if (lost == false) {
+        UCloseLaptop* lol = hi->FindComponentByClass<UCloseLaptop>();
+        lol->switchTab();
+    }
+}
