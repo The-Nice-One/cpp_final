@@ -8,6 +8,9 @@
 #include <cstdlib>
 #include <ctime>
 #include "Kismet/GameplayStatics.h"
+#include "Components/LocalLightComponent.h"
+
+
 
 
 
@@ -80,6 +83,13 @@ void ACameraCharacter::Tick(float DeltaTime)
     
     //waot for 3 seconds and restart
     if (lost) {
+
+        ULocalLightComponent* rofl = light1->FindComponentByClass<ULocalLightComponent>();
+        rofl->SetVisibility(true);
+        ULocalLightComponent* rofl2 = light2->FindComponentByClass<ULocalLightComponent>();
+        rofl2->SetVisibility(true);
+        ULocalLightComponent* rofl3 = light3->FindComponentByClass<ULocalLightComponent>();
+        rofl3->SetVisibility(true);
         loserstep += DeltaTime;
         if (loserstep >=3) {
             UGameplayStatics::OpenLevel(this, FName(*GetWorld()->GetName()), false);

@@ -40,8 +40,12 @@ public:
 	UPROPERTY(EditAnywhere)
 	class AActor* dstudent2;
 
-
-
+	UPROPERTY(EditAnywhere)
+	class AActor* light1;
+	UPROPERTY(EditAnywhere)
+	class AActor* light2;
+	UPROPERTY(EditAnywhere)
+	class AActor* light3;
 
 
 
