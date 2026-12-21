@@ -8,6 +8,7 @@
 void UCloseLaptop::open() {
 	//UE_LOG(LogTemp, Warning, TEXT("open"));	
 	SetRelativeRotation(orig);
+	isLaptopLidOpen = true;
 	if (!isWordEditorActive) {
 		setChatBoxVisibility(true);
 	}
@@ -20,6 +21,7 @@ void UCloseLaptop::close() {
 	NewRotation.Pitch = 270;
 	SetRelativeRotation(NewRotation);
 	setChatBoxVisibility(false);
+	isLaptopLidOpen = false;
 }
 
 void UCloseLaptop::BeginPlay()
@@ -51,6 +53,7 @@ void UCloseLaptop::setChatBoxVisibility(bool shown) {
 
 void UCloseLaptop::switchTab()
 {
+	if (!isLaptopLidOpen) return;
 	isWordEditorActive = !isWordEditorActive;
 	UTexture2D* TargetTex;
 	if (isWordEditorActive) {

@@ -13,6 +13,12 @@
 #include "ChatBox.generated.h"
 
 using namespace std;
+
+// https://dev.epicgames.com/documentation/unreal-engine/tmap?application_version=4.27&lang=en-US
+// learned that unreal has its own version of collection types, so prob best to use them :)
+static TMap<FKey, TPair<TCHAR, TCHAR>> MAPPINGS;
+
+
 /**
  * 
  */
@@ -84,14 +90,25 @@ public:
             return false;
         }
 
+        // first check if the key is a symbol
+        bool bShift = InKeyEvent.IsShiftDown();
+
+        if (TPair<TCHAR, TCHAR>* SymbolPair = MAPPINGS.Find(Key))
+        {
+            // using conditional operator for simplicty, resolves the key code to base or modified
+            OwnerWidget->AppendCharacter(bShift ? SymbolPair->Value : SymbolPair->Key);
+            return true;
+        }
+
+
         TCHAR TypedChar = InKeyEvent.GetCharacter();
 
         // Check if char is in ASCII printable range
         if (TypedChar >= 32 && TypedChar != 127 && FChar::IsPrint(TypedChar))
         {
-            // Convert uppercase letters to lowercase if Shift or CapsLock is not active
-            const bool bIsUppercase = !(InKeyEvent.IsShiftDown() || InKeyEvent.AreCapsLocked());
-            if (FChar::IsAlpha(TypedChar) && !bIsUppercase)
+            // Convert uppercase letters to lowercase if Shift or CapsLock is not active 
+            bool isUppercase = InKeyEvent.IsShiftDown() != InKeyEvent.AreCapsLocked();
+            if (FChar::IsAlpha(TypedChar) && !isUppercase)
             {
                 TypedChar = FChar::ToLower(TypedChar);
             }
