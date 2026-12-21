@@ -80,32 +80,17 @@ void ACameraCharacter::Restart() {
 void ACameraCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-    //dev.epicgames.com/documentation/unreal-engine/programming-quick-start?application_version=4.27 shout out to deltatime! its the most  useful thing you could ever use in any program
-    if (losers1) {
+    
+    //waot for 3 seconds and restart
+    if (lost) {
         loserstep += DeltaTime;
-        if (loserstep >= 2) {
+        if (loserstep >=3) {
             Restart();
         }          
 
     }
-    else if (losers2) {
-        loserstep += DeltaTime;
-        if (loserstep >= 2) {
-            Restart();
-        }
-
-
-    }
-    else if (loserteacher) {
-        loserstep += DeltaTime;
-        if (loserstep >= 2) {
-            Restart();
-        }
-
-
-    }
     else {
-       // UE_LOG(LogTemp, Warning, TEXT("The float2 value is: %f"), step2);
+        //dev.epicgames.com/documentation/unreal-engine/programming-quick-start?application_version=4.27 shout out to deltatime! its the most  useful thing you could ever use in any program
         step1 += DeltaTime;
         step2 += DeltaTime;
         step3 += DeltaTime;  
@@ -166,9 +151,8 @@ void ACameraCharacter::Tick(float DeltaTime)
                 teacher->SetActorLocation(NewLocation);
                 }
                 // what the heck is that on your laptop !?
-                if (usingai) {
+                if (usingai && opened ) {
                     lost = true;
-                    loserteacher = true;
                     UCloseLaptop* lol = hi->FindComponentByClass<UCloseLaptop>();
                     lol->close();
                 }
@@ -177,10 +161,9 @@ void ACameraCharacter::Tick(float DeltaTime)
                 inchup -= 3;
             }
         }
-        // really? right in front of the teacher
-        if (inchup >= 2 && usingai) {
+        // really? right in front of the teacher?
+        if (inchup >= 2 && usingai && opened) {
             lost = true;
-            loserteacher = true;
             UCloseLaptop* lol = hi->FindComponentByClass<UCloseLaptop>();
             lol->close();
         }
@@ -196,10 +179,13 @@ void ACameraCharacter::Tick(float DeltaTime)
             step4 = 0;
         }
         if (s1 == false) {
-            if (usingai) {
-                SetCameraShoulderLocation();
+            if (usingai && opened) {
+                left();
+                FRotator j = student1->GetActorRotation();
+                j.Yaw = -90;
+                student1->SetActorRelativeRotation(j);
                 lost = true;
-                losers1 = true;
+
             }
         }
         if ((back1 == true) && s1 == false) {
@@ -224,11 +210,13 @@ void ACameraCharacter::Tick(float DeltaTime)
             step5 = 0;
         }
         if (s2 == false) {
-            if (usingai) {
+            if (usingai && opened) {
                 //look at the person who caught you
-                left();
+                SetCameraShoulderLocation();
+                FRotator j = student2->GetActorRotation();
+                j.Yaw = 90;
+                student2->SetActorRelativeRotation(j);
                 lost = true;
-                losers2 = true;
             }
         }
         // scare off the student into mindng there own busines

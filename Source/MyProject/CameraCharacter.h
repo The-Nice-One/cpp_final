@@ -76,9 +76,6 @@ protected:
 	bool opened = true;
 	bool usingai = false;
 	void Restart();
-	bool losers1 = false;
-	bool losers2 = false;
-	bool loserteacher = false;
 	bool lost = false;
 
 	
@@ -97,12 +94,12 @@ protected:
 	// the times they start wondering what the heck you are looking at on your laptop
 	int studentcurious1;
 	FRotator originstudent1;
-	bool s1 = false;
+	bool s1 = true;
 	bool back1 = false;
 	int studentcurious2;
 	FRotator originstudent2;
 	bool back2 = false;
-	bool s2 = false;
+	bool s2 = true;
 	int teachercurious;
 	FVector origin;
 	int inchup = 0;
